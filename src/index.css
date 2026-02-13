@@ -1,0 +1,17 @@
+@import url('https://use.typekit.net/kxb3nrh.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brother-1816: "brother-1816", sans-serif;
+}
+
+body {
+  font-family: var(--brother-1816);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--brother-1816);
+}

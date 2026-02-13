@@ -1,0 +1,137 @@
+/* Base styling for the accessibility features */
+:root {
+  --tandem-font-scale: 1;
+  --tandem-dyslexic-font: 'OpenDyslexic', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+}
+
+/* OpenDyslexic font from fonts.bunny.net */
+@import url('https://fonts.bunny.net/css?family=opendyslexic:400,700');
+
+/* Font size adjustments */
+body {
+  font-size: calc(16px * var(--tandem-font-scale));
+}
+
+body *:not(svg, svg *, [class*="lucide"]) {
+  font-size: inherit !important;
+}
+
+/* Dyslexic font support */
+.tandem-dyslexic-font {
+  font-family: var(--tandem-dyslexic-font) !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+  line-height: 1.6 !important;
+}
+
+.tandem-dyslexic-font * {
+  font-family: inherit !important;
+  letter-spacing: inherit !important;
+  word-spacing: inherit !important;
+  line-height: inherit !important;
+}
+
+/* Color Filters - Apply to html element to avoid affecting widget positioning */
+html.tandem-dark-contrast {
+  background-color: #000 !important;
+  filter: invert(100%) !important;
+}
+
+html.tandem-dark-contrast img,
+html.tandem-dark-contrast video {
+  filter: invert(100%) !important;
+}
+
+/* Protect widget from invert filter */
+html.tandem-dark-contrast #tandem-ada-root {
+  filter: invert(100%) !important;
+}
+
+html.tandem-light-contrast {
+  background-color: #fff !important;
+  filter: brightness(120%) contrast(120%) !important;
+}
+
+html.tandem-high-contrast {
+  filter: contrast(200%) !important;
+}
+
+html.tandem-high-saturation {
+  filter: saturate(200%) brightness(105%) !important;
+}
+
+html.tandem-low-saturation {
+  filter: saturate(50%) brightness(95%) !important;
+}
+
+html.tandem-monochrome {
+  filter: grayscale(100%) !important;
+}
+
+/* Highlighting */
+.tandem-highlight-headings h1,
+.tandem-highlight-headings h2,
+.tandem-highlight-headings h3,
+.tandem-highlight-headings h4,
+.tandem-highlight-headings h5,
+.tandem-highlight-headings h6 {
+  background: linear-gradient(to right, #fef3c7, #fef9c3) !important;
+  color: #92400e !important;
+  border: 2px solid #f59e0b !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 0.5rem !important;
+  margin: 0.75rem 0 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+.tandem-highlight-links a {
+  background: linear-gradient(to right, #e0f2fe, #dbeafe) !important;
+  color: #0369a1 !important;
+  border-bottom: 2px solid #0ea5e9 !important;
+  font-weight: 500 !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 0.375rem !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease-in-out !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.tandem-highlight-links a:hover {
+  background: linear-gradient(to right, #bae6fd, #bfdbfe) !important;
+  color: #0c4a6e !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Stop Animations */
+.tandem-stop-animations *,
+.tandem-stop-animations {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Big Cursor */
+/* Default cursor for most elements */
+.tandem-big-cursor,
+.tandem-big-cursor * {
+  cursor: url('data:image/svg+xml;utf8,<svg width="25" height="38" viewBox="0 0 25 38" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 0H0.5V34H4.5V32H6.5V30H8.5V28H10.5V32H12.5V36H14.5V38H18.5V36H20.5V32H18.5V28H16.5V26H24.5V22H22.5V20H20.5V18H18.5V16H16.5V14H14.5V12H12.5V10H10.5V8H8.5V6H6.5V4H4.5V2H2.5V0Z" fill="%23EFEEEC"/><path d="M4.5 4H2.5V32H4.5V30H6.5V28H8.5V26H10.5V28H12.5V32H14.5V36H18.5V32H16.5V28H14.5V24H22.5V22H20.5V20H18.5V18H16.5V16H14.5V14H12.5V12H10.5V10H8.5V8H6.5V6H4.5V4Z" fill="%23131313"/></svg>') 2 0, auto !important;
+}
+
+/* Pointer cursor for clickable elements */
+.tandem-big-cursor a,
+.tandem-big-cursor button,
+.tandem-big-cursor [role="button"],
+.tandem-big-cursor input[type="button"],
+.tandem-big-cursor input[type="submit"],
+.tandem-big-cursor input[type="reset"] {
+  cursor: url('data:image/svg+xml;utf8,<svg width="35" height="44" viewBox="0 0 35 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 0H10.5V2L8.5 2V20H6.5L6.5 18H0.5V24H2.5V26H4.5V30H6.5V34H8.5V38H10.5V44H30.5V38H32.5V32H34.5V18H32.5V16H30.5V14H26.5L26.5 12H20.5V10H16.5V2L14.5 2V0Z" fill="%23EFEEEC"/><path d="M10.5 2V24H8.5V22H6.5V20H2.5V24H4.5V26H6.5V30H8.5V34H10.5V38H12.5V42H28.5V38H30.5V32H32.5V18H30.5V16H28.5V22H26.5V14H22.5V20H20.5V12H16.5V20H14.5V2H10.5Z" fill="%23131313"/></svg>') 10 2, auto !important;
+}
+
+/* Text cursor for text input and selection */
+.tandem-big-cursor input[type="text"],
+.tandem-big-cursor input[type="search"],
+.tandem-big-cursor input[type="email"],
+.tandem-big-cursor textarea,
+.tandem-big-cursor [contenteditable] {
+  cursor: url('data:image/svg+xml;utf8,<svg width="18" height="38" viewBox="0 0 18 38" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0H2V2H0V4H2V6H6V18H4V20H6V32H2V34H0V36H2V38H8V36H10V38H16V36H18V34H16V32H12V20H14V18H12V6H16V4H18V2H16V0H10V2H8V0Z" fill="%23131313"/><path d="M8 2H2V4H8V18H6V20H8V34H10V20H12V18H10V4H16V2H10V4H8V2Z" fill="%23EFEEEC"/><path d="M8 34H2V36H8V34Z" fill="%23EFEEEC"/><path d="M16 34H10V36H16V34Z" fill="%23EFEEEC"/></svg>') 8 19, auto !important;
+}

@@ -1,0 +1,7 @@
+example.com
+tandem78.com
+localhost
+127.0.0.1
+your-domain.com
+client-website.com
+*.your-domain.com
