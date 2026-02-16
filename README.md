@@ -28,7 +28,7 @@ A lightweight, secure, and customizable accessibility widget for websites to imp
 To integrate the Tandem ADA widget into your website, include the following script in your HTML:
 
 ```html
-<script src="https://assets.tandem78.com/ada/Tandem-Accessibility-Widget-master/dist/tandem.min.js" defer></script>
+<script src="https://domain.com/dist/tandem.min.js" defer></script>
 ```
 
 ## Configuration
