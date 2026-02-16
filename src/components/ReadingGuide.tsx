@@ -1,37 +1,42 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 
 export const ReadingGuide: React.FC = () => {
   const [position, setPosition] = useState({ top: 0 });
-  
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+  const rafId = useRef<number>(0);
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    cancelAnimationFrame(rafId.current);
+    rafId.current = requestAnimationFrame(() => {
       setPosition({ top: e.clientY });
-    };
-    
+    });
+  }, []);
+
+  useEffect(() => {
     document.addEventListener('mousemove', handleMouseMove);
-    
+
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
+      cancelAnimationFrame(rafId.current);
     };
-  }, []);
-  
+  }, [handleMouseMove]);
+
   return (
     <>
       {/* Dark overlay - 75% darkness around */}
-      <div 
+      <div
         className="fixed left-0 right-0 z-40 pointer-events-none"
-        style={{ 
+        style={{
           top: 0,
           height: `${Math.max(0, position.top - 40)}px`,
           backgroundColor: 'rgba(0, 0, 0, 0.75)',
         }}
         aria-hidden="true"
       />
-      
+
       {/* Bright reading guide in center - transparent to see page */}
-      <div 
+      <div
         className="fixed left-0 right-0 z-40 pointer-events-none"
-        style={{ 
+        style={{
           top: `${position.top - 40}px`,
           height: '80px',
           background: 'transparent',
@@ -40,11 +45,11 @@ export const ReadingGuide: React.FC = () => {
         }}
         aria-hidden="true"
       />
-      
+
       {/* Dark overlay - 75% darkness below */}
-      <div 
+      <div
         className="fixed left-0 right-0 z-40 pointer-events-none"
-        style={{ 
+        style={{
           top: `${position.top + 40}px`,
           bottom: 0,
           backgroundColor: 'rgba(0, 0, 0, 0.75)',

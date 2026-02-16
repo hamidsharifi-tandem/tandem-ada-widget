@@ -1,4 +1,4 @@
-import React, { createContext, useReducer, useEffect, ReactNode } from 'react';
+import React, { createContext, useReducer, useEffect, useRef, ReactNode } from 'react';
 import Cookies from 'js-cookie';
 import { WidgetSettings, WidgetAction, WidgetConfig } from '../types';
 import { DEFAULT_SETTINGS } from '../config/constants';
@@ -87,33 +87,49 @@ export const WidgetProvider: React.FC<WidgetProviderProps> = ({ children, initia
 
   const [settings, dispatch] = useReducer(widgetReducer, loadSettings());
   const [isAuthorized, setIsAuthorized] = React.useState(false);
+  const prevConfigRef = useRef(initialConfig);
 
   useEffect(() => {
+    let cancelled = false;
+
     const checkAuthorization = async () => {
       const authorized = await validateDomain();
-      setIsAuthorized(authorized);
+      if (!cancelled) {
+        setIsAuthorized(authorized);
+      }
     };
-    
+
     checkAuthorization();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  // Only dispatch APPLY_CONFIG when initialConfig actually changes by value
   useEffect(() => {
-    if (initialConfig) {
+    if (!initialConfig) return;
+    const prev = prevConfigRef.current;
+    if (
+      prev?.position !== initialConfig.position ||
+      prev?.locale !== initialConfig.locale
+    ) {
       dispatch({ type: 'APPLY_CONFIG', payload: initialConfig });
     }
+    prevConfigRef.current = initialConfig;
   }, [initialConfig]);
 
   useEffect(() => {
     try {
       const settingsString = JSON.stringify(settings);
-      
+
       try {
         localStorage.setItem(SETTINGS_KEY, settingsString);
       } catch (e) {
         console.warn('localStorage not available:', e);
       }
 
-      Cookies.set(SETTINGS_KEY, settingsString, { 
+      Cookies.set(SETTINGS_KEY, settingsString, {
         expires: COOKIE_EXPIRY,
         sameSite: 'strict',
         secure: window.location.protocol === 'https:'
@@ -127,7 +143,7 @@ export const WidgetProvider: React.FC<WidgetProviderProps> = ({ children, initia
     if (!isAuthorized) return;
 
     document.documentElement.style.setProperty('--tandem-font-scale', `${1 + settings.fontSize * 0.1}`);
-    
+
     if (settings.fontFamily === 'dyslexic') {
       document.documentElement.classList.add('tandem-dyslexic-font');
     } else {
@@ -169,7 +185,7 @@ export const WidgetProvider: React.FC<WidgetProviderProps> = ({ children, initia
     if (settings.bigCursor) {
       document.body.classList.add('tandem-big-cursor');
     }
-    
+
   }, [settings, isAuthorized]);
 
   return (
